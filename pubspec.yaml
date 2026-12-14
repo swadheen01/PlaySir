@@ -1,0 +1,62 @@
+name: playsir
+description: "PlaySir - offline music player"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Audio engine & background playback
+  just_audio: ^0.10.6          # Decoding (MP3/FLAC/WAV/AAC/OGG/M4A/Opus), gapless, speed, EQ
+  audio_service: ^0.18.19      # Foreground service, notification, lock screen, media buttons
+  audio_session: ^0.2.4        # Audio focus, ducking, calls, headphone unplug
+
+  # State management
+  flutter_riverpod: ^3.4.3
+
+  # Local persistence (no code generation / build_runner needed)
+  sqflite: ^2.4.7              # Songs, play counts, listening time, favorites, playlists
+  shared_preferences: ^2.5.6   # Theme & app settings
+
+  # Device scanning & metadata
+  permission_handler: ^13.1.1  # READ_MEDIA_AUDIO (13+) / READ_EXTERNAL_STORAGE (<=12)
+  audio_metadata_reader: ^1.8.1
+  path_provider: ^2.1.6
+  path: ^1.9.1
+
+  # Stream composition (position data, playback state merging)
+  rxdart: ^0.28.0
+
+  cupertino_icons: ^1.0.8
+  share_plus: ^13.3.1
+  file_picker: ^13.6.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    # The logo split into its four parts for the animated splash screen.
+    - assets/splash/
+
+# App icon. Regenerate after changing the logo: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  image_path: "logo_original.jpeg"
+  android: "launcher_icon"
+  ios: true
+  remove_alpha_ios: true
+  min_sdk_android: 23
+  # Adaptive icon (Android 8+): logo on a white layer, so round / squircle
+  # launcher masks keep the white background the logo was designed on.
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "logo_original.jpeg"
+  adaptive_icon_foreground_inset: 8

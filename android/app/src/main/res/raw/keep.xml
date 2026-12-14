@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Release builds shrink unused resources. These are only referenced by name
+     from Dart (audio_service looks them up at runtime), so the shrinker can't
+     see them: without this file the notification icon is stripped, Android
+     shows "PlaySir is running" instead of the player controls, and the next
+     notification update crashes the app. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_playsir,@drawable/audio_service_*,@mipmap/launcher_icon" />

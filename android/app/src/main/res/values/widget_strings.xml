@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name_widget">PlaySir</string>
+    <string name="widget_hint">Tap to open your music</string>
+    <string name="widget_description">Now playing with play, pause and skip buttons</string>
+    <string name="widget_open">Open PlaySir</string>
+    <string name="widget_previous">Previous</string>
+    <string name="widget_play_pause">Play or pause</string>
+    <string name="widget_next">Next</string>
+</resources>

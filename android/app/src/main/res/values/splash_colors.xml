@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same colour as the first frame of the Flutter splash (lib/features/splash),
+         so the native launch window hands over without a flash. -->
+    <color name="splash_background">#070C18</color>
+</resources>

@@ -1,0 +1,20 @@
+{
+  "java.compile.nullAnalysis.mode": "automatic",
+  "java.configuration.updateBuildConfiguration": "disabled",
+  "java.import.gradle.enabled": false,
+  "java.import.maven.enabled": false,
+  "java.autobuild.enabled": false,
+  "java.import.exclusions": [
+    "**/android/**"
+  ],
+  "gradle.autoDetect": "off",
+  "java.gradle.buildServer.enabled": "off",
+  "gradle.nestedProjects": false,
+  "gradle.reuseTerminals": "all",
+  "gradle.allowParallelRun": false,
+  "jdk.gradle.enabled": false,
+  "files.watcherExclude": {
+    "**/android/.gradle/**": true,
+    "**/build/**": true
+  }
+}
