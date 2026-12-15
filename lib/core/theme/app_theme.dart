@@ -195,7 +195,9 @@ abstract final class PlaySirTheme {
       ),
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
-          TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+          // Zoom snapshots the pages while animating, so frosted-glass pages
+          // aren't re-blurred on every frame of the transition.
+          TargetPlatform.android: ZoomPageTransitionsBuilder(),
           TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
         },
       ),

@@ -148,6 +148,13 @@ class PlaySirAudioHandler extends BaseAudioHandler
     }
   }
 
+  /// Starts looping [a]..[b] and jumps to [a].
+  Future<void> setABRepeat(Duration a, Duration b) async {
+    if (b <= a) return;
+    _setAB(a, b);
+    await _player.seek(a);
+  }
+
   /// Sets both points at once (dragging markers on the seek ring).
   void _setAB(Duration a, Duration b) {
     _abRepeat.add(ABRepeat(a: a, b: b));

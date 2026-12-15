@@ -11,6 +11,7 @@ import '../../../core/database/database_providers.dart';
 import '../../../core/theme/glass_theme.dart';
 import '../../../core/utils/duration_format.dart';
 import '../../library/library_providers.dart';
+import '../sheets/ab_repeat_sheet.dart';
 
 /// Thin seek bar with elapsed / total timestamps. Dragging is local until
 /// release, so the thumb never fights incoming position updates.
@@ -79,8 +80,8 @@ class _SeekBarState extends ConsumerState<SeekBar> {
   }
 }
 
-/// A-B repeat: tap to mark A, tap again to mark B (the part loops), tap a
-/// third time to stop.
+/// A-B repeat: tap to open the step-by-step sheet (select A, select B, OK);
+/// long-press to stop a running loop.
 class ABRepeatButton extends ConsumerWidget {
   const ABRepeatButton({super.key});
 
@@ -94,14 +95,10 @@ class ABRepeatButton extends ConsumerWidget {
 
     final label = ab.isLooping
         ? 'A-B  ${ab.a!.toTimestamp()}–${ab.b!.toTimestamp()}'
-        : ab.isWaitingForB
-        ? 'A ${ab.a!.toTimestamp()} · tap for B'
         : 'A-B';
     final tooltip = ab.isLooping
-        ? 'Stop A-B repeat'
-        : ab.isWaitingForB
-        ? 'Set end point B'
-        : 'Set start point A';
+        ? 'Change A-B repeat (long-press to stop)'
+        : 'Repeat a part of the song';
 
     return Tooltip(
       message: tooltip,
@@ -109,7 +106,7 @@ class ABRepeatButton extends ConsumerWidget {
         borderRadius: BorderRadius.circular(14),
         onTap: () {
           HapticFeedback.selectionClick();
-          handler.cycleABRepeat();
+          showABRepeatSheet(context);
         },
         onLongPress: active ? handler.clearABRepeat : null,
         child: AnimatedContainer(

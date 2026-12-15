@@ -94,6 +94,19 @@ class NativeBridge {
     return location ?? name;
   }
 
+  /// Sends the app to the background (like Home) instead of closing it.
+  /// Returns false when that isn't possible here.
+  Future<bool> moveToBack() async {
+    if (!isAndroid) return false;
+    try {
+      return await _channel.invokeMethod<bool>('moveToBack') ?? false;
+    } on MissingPluginException {
+      return false;
+    } on PlatformException {
+      return false;
+    }
+  }
+
   // ---------------------------------------------------------------------------
   // Ringtone cutter
   // ---------------------------------------------------------------------------

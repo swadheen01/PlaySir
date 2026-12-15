@@ -17,6 +17,7 @@ import '../player/playback_actions.dart';
 import '../player/widgets/audio_visualizer.dart';
 import 'backup_actions.dart';
 import 'charts_page.dart';
+import 'developer_page.dart';
 import 'history_page.dart';
 import 'recap_page.dart';
 
@@ -734,6 +735,7 @@ class _DataSettings extends ConsumerWidget {
             if (context.mounted) showToast(context, 'Stats reset');
           },
         ),
+        const DeveloperTile(),
         const ListTile(
           leading: Icon(Icons.info_outline_rounded),
           title: Text('PlaySir'),

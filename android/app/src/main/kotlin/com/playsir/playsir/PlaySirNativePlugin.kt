@@ -144,6 +144,9 @@ class PlaySirNativePlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCa
                     call.argument<String>("type") ?: "ringtone",
                 )
             }
+            // Leave the app like the Home button: music keeps playing and the
+            // app reopens where it was, without the splash.
+            "moveToBack" -> result.success(activity?.moveTaskToBack(true) ?: false)
             "canWriteSettings" -> result.success(Build.VERSION.SDK_INT < 23 || Settings.System.canWrite(context))
             "requestWriteSettings" -> requestWriteSettings(result)
             "setDefaultSound" -> {
@@ -282,7 +285,7 @@ class PlaySirNativePlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCa
                 mediaUriFor(path)?.let { uri ->
                     try {
                         if (context.contentResolver.delete(uri, null, null) > 0) deleted.add(path)
-                    } catch (_: Exception) {
+                    } catch (ignored: Exception) {
                     }
                 }
             }
@@ -311,7 +314,7 @@ class PlaySirNativePlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCa
                 File(target).outputStream().use { output -> input.copyTo(output) }
             }
             true
-        } catch (_: Exception) {
+        } catch (ignored: Exception) {
             false
         }
 
@@ -320,7 +323,7 @@ class PlaySirNativePlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCa
                 File(source).inputStream().use { input -> input.copyTo(output) }
             }
             true
-        } catch (_: Exception) {
+        } catch (ignored: Exception) {
             false
         }
 
@@ -471,7 +474,7 @@ class PlaySirNativePlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCa
     private fun stopVisualizer() {
         try {
             visualizer?.enabled = false
-        } catch (_: Exception) {
+        } catch (ignored: Exception) {
         }
         visualizer?.release()
         visualizer = null

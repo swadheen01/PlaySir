@@ -116,7 +116,7 @@ object AudioTools {
         } finally {
             try {
                 codec?.stop()
-            } catch (_: Exception) {
+            } catch (ignored: Exception) {
             }
             codec?.release()
             extractor.release()

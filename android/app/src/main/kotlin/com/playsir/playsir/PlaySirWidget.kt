@@ -42,7 +42,7 @@ class WidgetActionReceiver : BroadcastReceiver() {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             try {
                 context.startActivity(launch)
-            } catch (_: Exception) {
+            } catch (ignored: Exception) {
                 // Background launch blocked by the system; the cover tap still opens the app.
             }
         }
@@ -135,7 +135,7 @@ object WidgetRenderer {
             }
             Canvas(out).drawRoundRect(RectF(0f, 0f, size.toFloat(), size.toFloat()), size * 0.22f, size * 0.22f, paint)
             out
-        } catch (_: Exception) {
+        } catch (ignored: Exception) {
             null
         }
     }

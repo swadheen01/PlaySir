@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'dart:math';
-import 'dart:ui';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -207,19 +207,7 @@ class _NowPlayingBackground extends StatelessWidget {
             : Stack(
                 fit: StackFit.expand,
                 children: [
-                  ImageFiltered(
-                    imageFilter: ImageFilter.blur(sigmaX: 60, sigmaY: 60),
-                    child: Opacity(
-                      opacity: isAmoled ? 0.35 : 0.9,
-                      child: Image.file(
-                        File(artPath!),
-                        fit: BoxFit.cover,
-                        cacheWidth: 200,
-                        gaplessPlayback: true,
-                        errorBuilder: (_, _, _) => const SizedBox.expand(),
-                      ),
-                    ),
-                  ),
+                  _BlurredCover(path: artPath!, opacity: isAmoled ? 0.35 : 0.9),
                   DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
@@ -236,6 +224,98 @@ class _NowPlayingBackground extends StatelessWidget {
                 ],
               ),
       ),
+    );
+  }
+}
+
+/// The cover, heavily blurred, as a backdrop.
+///
+/// The blur is drawn once per song into a tiny image that is then stretched
+/// to fill the screen. A live full-screen blur filter would be recomputed on
+/// every frame while the visualizer and progress animate.
+class _BlurredCover extends StatefulWidget {
+  const _BlurredCover({required this.path, required this.opacity});
+
+  final String path;
+  final double opacity;
+
+  @override
+  State<_BlurredCover> createState() => _BlurredCoverState();
+}
+
+class _BlurredCoverState extends State<_BlurredCover> {
+  static const int _size = 48;
+
+  ui.Image? _image;
+  int _generation = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _render();
+  }
+
+  @override
+  void didUpdateWidget(_BlurredCover old) {
+    super.didUpdateWidget(old);
+    if (old.path != widget.path) _render();
+  }
+
+  Future<void> _render() async {
+    final generation = ++_generation;
+    try {
+      final bytes = await File(widget.path).readAsBytes();
+      final codec = await ui.instantiateImageCodec(
+        bytes,
+        targetWidth: _size,
+        targetHeight: _size,
+      );
+      final source = (await codec.getNextFrame()).image;
+      codec.dispose();
+      final recorder = ui.PictureRecorder();
+      Canvas(recorder).drawImageRect(
+        source,
+        Rect.fromLTWH(0, 0, source.width.toDouble(), source.height.toDouble()),
+        const Rect.fromLTWH(0, 0, _size * 1.0, _size * 1.0),
+        Paint()
+          ..filterQuality = FilterQuality.medium
+          ..imageFilter = ui.ImageFilter.blur(
+            sigmaX: 4,
+            sigmaY: 4,
+            tileMode: TileMode.mirror,
+          ),
+      );
+      final picture = recorder.endRecording();
+      final blurred = await picture.toImage(_size, _size);
+      picture.dispose();
+      source.dispose();
+      if (!mounted || generation != _generation) {
+        blurred.dispose();
+        return;
+      }
+      final previous = _image;
+      setState(() => _image = blurred);
+      previous?.dispose();
+    } catch (_) {
+      // Unreadable art: keep the plain glass background.
+    }
+  }
+
+  @override
+  void dispose() {
+    _image?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final image = _image;
+    if (image == null) return const SizedBox.expand();
+    return RawImage(
+      image: image,
+      fit: BoxFit.cover,
+      filterQuality: FilterQuality.medium,
+      opacity: AlwaysStoppedAnimation(widget.opacity),
     );
   }
 }

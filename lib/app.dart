@@ -16,9 +16,10 @@ class PlaySirApp extends ConsumerWidget {
       theme: themes.light,
       darkTheme: themes.dark,
       themeMode: themes.mode,
-      // Smoothly re-tints the whole UI when the album-art colour changes.
-      themeAnimationDuration: const Duration(milliseconds: 600),
-      themeAnimationCurve: Curves.easeOut,
+      // Re-tint at once when the album-art colour changes: animating the
+      // theme rebuilds the entire app on every frame, which made taps right
+      // after a song change feel sluggish.
+      themeAnimationDuration: Duration.zero,
       home: const AppShell(),
     );
   }
